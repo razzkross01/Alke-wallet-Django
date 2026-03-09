@@ -1,0 +1,159 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Transferencia | Alke Wallet{% endblock %}
+
+{% block content %}
+
+<div class="container d-flex align-items-center justify-content-center py-4">
+
+    <main class="send-wrapper">
+
+        <header class="mb-4 text-center">
+            <h2 class="fw-bold">Transferir dinero</h2>
+            <p class="text-light mb-0">
+                Envía dinero a tus contactos registrados
+            </p>
+        </header>
+
+        <section class="card send-card shadow border-0 p-4">
+
+            <form id="form-buscar-contacto">
+                <div class="mb-3">
+                    <label for="buscador" class="form-label">
+                        Buscar contacto
+                    </label>
+                    <input
+                        type="text"
+                        id="buscador"
+                        class="form-control"
+                        placeholder="Nombre o alias"
+                        required
+                    >
+                </div>
+
+                <div class="d-grid mb-3">
+                    <button type="submit" class="btn btn-primary">
+                        Buscar contacto
+                    </button>
+                </div>
+
+                <div class="alert d-none" id="mensaje_verificador_buscar"></div>
+            </form>
+
+            <!--Formulario para transferir oculto x defecto -->
+            <div class="alert d-none" id="mostrar">
+
+                <div id="datosContacto" class="mb-3"></div>
+
+                <form id="form-transferir">
+                    <div class="mb-3">
+                        <label for="dinero" class="form-label">
+                            Monto a transferir
+                        </label>
+                        <input
+                            type="number"
+                            id="dinero"
+                            class="form-control"
+                            placeholder="$ 0"
+                            required
+                        >
+                    </div>
+
+                    <div class="d-grid mb-3">
+                        <button type="submit" class="btn btn-primary">
+                            Confirmar transferencia
+                        </button>
+                    </div>
+                </form>
+
+                <div class="alert d-none" id="mensaje_verificador_transferir"></div>
+            </div>
+
+            <hr class="my-4">
+
+            <!-- Agrega contacto oculto x defecto -->
+            <button
+                type="button"
+                id="btn-toggle-contacto"
+                class="btn btn-outline-primary">
+                 Agregar nuevo contacto
+            </button>
+
+            <form id="form-agregar-contacto">
+                <div id="formulario_agregar" class="contacto-box">
+
+                    <h6 class="mb-3 fw-bold">Nuevo contacto</h6>
+
+                    <div class="mb-2">
+                        <label for="nombre_completo" class="form-label">
+                            Nombre del contacto
+                        </label>
+                        <input
+                            type="text"
+                            id="nombre_completo"
+                            class="form-control"
+                            required
+                        >
+                    </div>
+
+                    <div class="mb-2">
+                        <label for="cuenta" class="form-label">
+                            Número de cuenta
+                        </label>
+                        <input
+                            type="number"
+                            id="cuenta"
+                            class="form-control"
+                            required
+                        >
+                    </div>
+
+                    <div class="mb-2">
+                        <label for="alias_nombre" class="form-label">
+                            Alias
+                        </label>
+                        <input
+                            type="text"
+                            id="alias_nombre"
+                            class="form-control"
+                            required
+                        >
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="nombre_banco" class="form-label">
+                            Banco
+                        </label>
+                        <input
+                            type="text"
+                            id="nombre_banco"
+                            class="form-control"
+                            required
+                        >
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">
+                            Guardar contacto
+                        </button>
+                    </div>
+
+                    <div class="alert d-none mt-3" id="verifacador_agregar_contacto"></div>
+
+                </div>
+            </form>
+
+            <div class="d-grid mt-4">
+                <a href="{% url 'menu' %}" class="btn btn-outline-light">
+                    Volver al menú
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+{% endblock %}
