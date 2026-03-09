@@ -81,6 +81,6 @@ administrador:
 administrador - Kross@12
 
 usuario normales:
-sofia - Kross@12
-carlos - Kross@12
+user: sofia - password: Kross@12 / 
+user: carlos password:Kross@12
 
