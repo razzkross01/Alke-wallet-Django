@@ -10,7 +10,7 @@ Este proyecto corresponde al Módulo 6 del curso y consiste en una aplicación w
 - **templates/**: Plantillas HTML para las vistas.
 - **db.sqlite3**: Base de datos SQLite utilizada por Django.
 - **manage.py**: Script de gestión de Django.
-- **cuentas.txt**: Archivo auxiliar (describir su uso si es relevante).
+- **cuentas.txt**: Archivo auxiliar
 
 ## Instalación y Ejecución
 
